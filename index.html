@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Массаж и Точки — Осознанный массаж, психомассаж и программы для пар | Екатеринбург</title>
+  <meta name="description" content="Студия Массаж и Точки на ул. Николая Кичигина, 9 в Екатеринбурге. Рейтинг 4.9 на 2ГИС. Массаж тела, авторский психомассаж, программа для беременных, парный массаж и сертификаты с бесплатной доставкой по городу." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --stone: #F0ECE4;
+      --paper: #FAF8F4;
+      --slate: #22303C;
+      --slate-lt: #334554;
+      --ochre: #A97744;
+      --ochre-soft: #F3E8DC;
+      --ink: #1F262B;
+      --muted: #626C73;
+      --line: #DED7CA;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, sans-serif;
+      background: var(--stone);
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.62;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    .serif { font-family: 'Lora', Georgia, serif; font-weight: 400; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+    header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(240, 236, 228, 0.90); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .h-in { display: flex; justify-content: space-between; align-items: center; height: 70px; gap: 16px; }
+    .logo { font-family: 'Lora', serif; font-size: 22px; font-weight: 600; color: var(--slate); display: inline-flex; align-items: center; gap: 8px; }
+    .dots { display: inline-flex; gap: 3px; }
+    .dots i { width: 5px; height: 5px; border-radius: 50%; background: var(--ochre); display: block; }
+    .nav { display: none; gap: 24px; font-size: 13.5px; color: var(--muted); }
+    .nav a:hover { color: var(--slate); }
+    @media (min-width: 820px) { .nav { display: flex; } }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      background: var(--slate); color: #FAF8F4; border: 1px solid var(--slate); transition: 0.18s; white-space: nowrap;
+    }
+    .btn:hover { background: var(--ochre); border-color: var(--ochre); }
+    .btn-out { background: transparent; color: var(--slate); border-color: var(--slate); }
+    .btn-out:hover { background: var(--slate); color: #fff; }
+    .btn-sm { padding: 9px 18px; font-size: 13px; }
+
+    /* Calm Wabi-Sabi Hero */
+    .hero { padding: 72px 0 64px; border-bottom: 1px solid var(--line); }
+    .hero-in { max-width: 780px; }
+    .kicker { font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--ochre); font-weight: 600; margin-bottom: 18px; }
+    .hero h1 { font-family: 'Lora', serif; font-size: clamp(36px, 5.4vw, 60px); line-height: 1.1; margin: 0 0 22px; font-weight: 400; color: var(--slate); }
+    .hero h1 em { font-style: italic; color: var(--ochre); }
+    .hero p { color: var(--muted); font-size: 16px; max-width: 600px; margin: 0 0 32px; }
+    .hero-pillars {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px; margin-top: 44px;
+    }
+    .hp-item { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+    .hp-item strong { display: block; font-size: 15px; color: var(--slate); margin-bottom: 3px; }
+    .hp-item span { font-size: 13px; color: var(--muted); }
+
+    /* Programs Filterable Cards */
+    .sec { padding: 68px 0; border-bottom: 1px solid var(--line); }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 18px; margin-bottom: 30px; }
+    .sec-head h2 { font-family: 'Lora', serif; font-size: clamp(30px, 4vw, 44px); margin: 0; color: var(--slate); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tab {
+      padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--paper);
+      font-size: 13px; font-weight: 500; color: var(--muted);
+    }
+    .tab.active { background: var(--slate); border-color: var(--slate); color: #fff; }
+
+    .cards { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 740px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1040px) { .cards { grid-template-columns: repeat(3, 1fr); } }
+    .card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 26px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+    }
+    .card-tag { font-size: 11.5px; font-weight: 600; color: var(--ochre); background: var(--ochre-soft); padding: 4px 10px; border-radius: 999px; width: fit-content; }
+    .card h3 { font-family: 'Lora', serif; font-size: 23px; line-height: 1.2; margin: 12px 0 8px; color: var(--slate); }
+    .card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); }
+    .card-price { font-weight: 700; font-size: 16.5px; color: var(--slate); font-variant-numeric: tabular-nums; }
+
+    /* Psychomassage Signature Spotlight */
+    .psycho {
+      background: var(--slate); color: #F0ECE4; border-radius: 28px; padding: 44px 36px;
+      display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center;
+    }
+    @media (min-width: 820px) { .psycho { grid-template-columns: 1.35fr 0.65fr; padding: 52px; } }
+    .psycho h2 { font-family: 'Lora', serif; font-size: clamp(30px, 4.2vw, 44px); line-height: 1.12; margin: 10px 0 14px; color: #fff; }
+    .psycho p { margin: 0; color: rgba(240,236,228,0.78); font-size: 15.5px; max-width: 580px; }
+    .psycho-box { background: rgba(255,255,255,0.06); border: 1px solid rgba(240,236,228,0.16); border-radius: 20px; padding: 26px; }
+
+    /* Interactive Gift Certificate Preview */
+    .cert-grid { display: grid; grid-template-columns: 1fr; gap: 32px; align-items: center; }
+    @media (min-width: 860px) { .cert-grid { grid-template-columns: 1fr 1fr; } }
+    .cert-card {
+      background: linear-gradient(135deg, #22303C 0%, #344756 100%);
+      color: #FAF8F4; border-radius: 24px; padding: 34px;
+      box-shadow: 0 22px 48px rgba(34, 48, 60, 0.18);
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 250px;
+      border: 1px solid rgba(169,119,68,0.45);
+    }
+    .nom-pills { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 22px; }
+    .nom-btn {
+      padding: 9px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--paper);
+      font-size: 13.5px; font-weight: 600; color: var(--slate);
+    }
+    .nom-btn.active { background: var(--ochre); border-color: var(--ochre); color: #fff; }
+
+    .contact-foot { padding: 64px 0 92px; }
+    @media (min-width: 768px) { .contact-foot { padding-bottom: 56px; } }
+    .cf-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 34px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px;
+    }
+    .mob-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+      background: rgba(240,236,228,0.96); border-top: 1px solid var(--line); padding: 10px 16px; display: flex; gap: 10px;
+    }
+    .mob-bar .btn { flex: 1; }
+    @media (min-width: 768px) { .mob-bar { display: none; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap h-in">
+      <a href="#top" class="logo">Массаж и Точки <span class="dots"><i></i><i></i><i></i></span></a>
+      <nav class="nav">
+        <a href="#programs">Программы</a>
+        <a href="#psycho">Психомассаж</a>
+        <a href="#gift">Сертификаты</a>
+        <a href="#contacts">Контакты</a>
+      </nav>
+      <a href="https://t.me/+79222053396" target="_blank" rel="noopener" class="btn btn-sm">Записаться</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-in">
+          <a href="https://2gis.ru/ekaterinburg/firm/70000001076415258" target="_blank" rel="noopener" class="kicker">★ 4.9 на 2ГИС · ул. Николая Кичигина, 9 · Екатеринбург</a>
+          <h1>Когда выдыхают <em>и мышцы, и мысли</em></h1>
+          <p>
+            Бережный профилактический и глубокий массаж тела, авторский медитативный релакс,
+            психомассаж, программы для будущих мам и совместные сеансы для пар с тёплым чаепитием.
+          </p>
+          <div style="display:flex; flex-wrap:wrap; gap:12px;">
+            <a href="https://t.me/+79222053396" target="_blank" rel="noopener" class="btn">Записаться в Telegram</a>
+            <a href="#programs" class="btn btn-out">Выбрать программу</a>
+          </div>
+        </div>
+
+        <div class="hero-pillars">
+          <div class="hp-item"><strong>Сила по вашему запросу</strong><span>От мягкого релакса до глубокой проработки зажимов</span></div>
+          <div class="hp-item"><strong>Скидка 10% на курс</strong><span>При покупке курса более 5 сеансов на любой массаж</span></div>
+          <div class="hp-item"><strong>Бесплатная доставка</strong><span>Привезём подарочный сертификат по Екатеринбургу</span></div>
+          <div class="hp-item"><strong>Авторский психомассаж</strong><span>Сеанс телесной работы + психотерапия за 60 мин</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="programs">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <div class="kicker" style="margin-bottom:8px;">Прайс студии</div>
+            <h2>Программы массажа и SPA</h2>
+          </div>
+          <div class="tabs" id="tabs">
+            <button type="button" class="tab active" data-f="all">Все (9)</button>
+            <button type="button" class="tab" data-f="solo">Для одного</button>
+            <button type="button" class="tab" data-f="pair">Для пары</button>
+            <button type="button" class="tab" data-f="spa">Релакс и SPA</button>
+            <button type="button" class="tab" data-f="special">Будущим мамам</button>
+          </div>
+        </div>
+        <div class="cards" id="cards"></div>
+      </div>
+    </section>
+
+    <section class="sec" id="psycho">
+      <div class="wrap">
+        <div class="psycho">
+          <div>
+            <div style="font-size:11.5px; text-transform:uppercase; letter-spacing:0.16em; color:#E4B788; font-weight:600;">Авторская методика студии</div>
+            <h2>Психомассаж — 60 минут</h2>
+            <p>
+              Сеанс психотерапии в сочетании с профессиональным массажем.
+              Вы можете прийти с конкретным запросом для решения — или он проявится сам во время бережной проработки мышечных зажимов и спазмов.
+            </p>
+          </div>
+          <div class="psycho-box">
+            <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.12em; opacity:0.65;">Длительность 60 мин</div>
+            <div class="serif" style="font-size:38px; color:#E4B788; line-height:1.1; margin:6px 0 18px;">3 500 ₽</div>
+            <a href="https://t.me/+79222053396" target="_blank" rel="noopener" class="btn" style="background:#E4B788; border-color:#E4B788; color:#22303C; width:100%;">Записаться на психомассаж</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec" id="gift">
+      <div class="wrap cert-grid">
+        <div>
+          <div class="kicker" style="margin-bottom:8px;">Подарок со смыслом</div>
+          <h2 class="serif" style="font-size:clamp(30px, 4vw, 44px); line-height:1.1; margin:0 0 14px; color:var(--slate);">Подарочный сертификат с бесплатной доставкой</h2>
+          <p style="margin:0; color:var(--muted);">
+            На любой вид массажа или курс от 3 000 до 30 000 ₽. Доставим сертификат по Екатеринбургу абсолютно бесплатно.
+            При покупке курса более 5 сеансов действует <strong>скидка 10%</strong>.
+          </p>
+          <div class="nom-pills" id="nomPills">
+            <button type="button" class="nom-btn" data-n="3 000 ₽" data-s="На часовой массаж всего тела">3 000 ₽</button>
+            <button type="button" class="nom-btn active" data-n="6 000 ₽" data-s="На парную программу с чаепитием">6 000 ₽</button>
+            <button type="button" class="nom-btn" data-n="10 000 ₽" data-s="На серию сеансов или SPA-уход">10 000 ₽</button>
+            <button type="button" class="nom-btn" data-n="15 000 ₽" data-s="Курс 5+ сеансов со скидкой 10%">15 000 ₽</button>
+            <button type="button" class="nom-btn" data-n="30 000 ₽" data-s="Максимальный курс восстановления">30 000 ₽</button>
+          </div>
+          <a href="https://t.me/+79222053396" target="_blank" rel="noopener" class="btn">Заказать сертификат с доставкой</a>
+        </div>
+
+        <div class="cert-card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <span class="serif" style="font-size:22px;">Массаж и Точки</span>
+            <span style="font-size:11px; text-transform:uppercase; letter-spacing:0.14em; color:#E4B788;">Подарочный сертификат</span>
+          </div>
+          <div style="margin:24px 0;">
+            <div class="serif" style="font-size:48px; line-height:1; color:#E4B788;" id="certVal">6 000 ₽</div>
+            <div style="font-size:14px; color:rgba(250,248,244,0.78); margin-top:6px;" id="certSub">На парную программу с чаепитием</div>
+          </div>
+          <div style="display:flex; justify-content:space-between; font-size:12px; color:rgba(250,248,244,0.65); border-top:1px solid rgba(250,248,244,0.14); padding-top:14px;">
+            <span>Бесплатная доставка по Екатеринбургу</span>
+            <span>ул. Николая Кичигина, 9</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact-foot" id="contacts">
+      <div class="wrap">
+        <div class="cf-card">
+          <div>
+            <div class="kicker" style="margin-bottom:6px;">Контакты</div>
+            <h2 class="serif" style="font-size:32px; margin:0 0 6px; color:var(--slate);">ул. Николая Кичигина, 9</h2>
+            <div style="color:var(--muted);">Екатеринбург · <a href="tel:+79222053396" style="color:var(--ink); font-weight:600;">+7 (922) 205-33-96</a> · 4.9 ★ на 2ГИС</div>
+          </div>
+          <div style="display:flex; flex-wrap:wrap; gap:10px;">
+            <a href="https://t.me/+79222053396" target="_blank" rel="noopener" class="btn">Telegram</a>
+            <a href="tel:+79222053396" class="btn btn-out">Позвонить</a>
+            <a href="https://2gis.ru/ekaterinburg/firm/70000001076415258" target="_blank" rel="noopener" class="btn btn-out">2ГИС</a>
+          </div>
+        </div>
+        <div style="text-align:center; font-size:12.5px; color:var(--muted); margin-top:24px;">© Студия «Массаж и Точки» · Екатеринбург, ул. Николая Кичигина, 9</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="mob-bar">
+    <a href="tel:+79222053396" class="btn btn-out btn-sm">Позвонить</a>
+    <a href="https://t.me/+79222053396" target="_blank" rel="noopener" class="btn btn-sm">Записаться в TG</a>
+  </div>
+
+  <script>
+    const ITEMS = [{"cat": "solo", "tag": "Для одного · 30 мин", "title": "Массаж спины профилактический", "desc": "Устранение зажимов и спазмов напряжённых мышц спины и шеи. Проработка всей спины от ягодичных мышц до шеи, силу и глубину вы регулируете вместе с мастером.", "price": "1 800 – 2 000 ₽"}, {"cat": "solo", "tag": "Для одного · 60 мин", "title": "Массаж всего тела (60 минут)", "desc": "Вы сами выбираете интенсивность — от сильной восстановительной проработки до мягкого успокаивающего релакса. Профилактика напряжения в мышцах и мыслях.", "price": "2 700 – 3 000 ₽"}, {"cat": "solo", "tag": "Для одного · 60 мин", "title": "Лимфодренажный буст", "desc": "Устранение отёчности ног, снятие тяжести и мышечной напряжённости.", "price": "2 700 – 3 000 ₽"}, {"cat": "solo", "tag": "Для одного · 90 мин", "title": "Массаж всего тела (90 минут)", "desc": "Для гурманов массажного мастерства: глубокая проработка от кончиков пальцев до кончиков волос на голове. Полноценный выдох от стресса.", "price": "3 800 ₽"}, {"cat": "spa", "tag": "Авторский · 90 мин", "title": "Медитативный релакс", "desc": "Авторская методика глубокого расслабления нервной системы и мышц всего тела. Погружающие движения в глубину мышц и перцепция.", "price": "4 500 ₽"}, {"cat": "spa", "tag": "SPA-уход · 90 мин", "title": "Спа-уход за телом", "desc": "Массаж всего тела 50 мин + очищение скрабом 15 мин + обёртывание в целебные составы (омолаживающая глина или крем-масло).", "price": "4 500 ₽"}, {"cat": "special", "tag": "Будущим мамам · 60 мин", "title": "Программа для беременных", "desc": "Бережный массаж на боку или на кресле для снятия нагрузки со спины, таза и шеи во время вынашивания. После сеанса — тёплое чаепитие.", "price": "2 700 – 3 000 ₽"}, {"cat": "pair", "tag": "Для двоих · 60 мин", "title": "Вместе слаще и выгоднее (для пары)", "desc": "Массаж для двоих с добавлением аромаэссенций в масло на ваш выбор, а после сеанса — вкусный чай.", "price": "6 000 ₽"}, {"cat": "pair", "tag": "Для двоих · 90 мин", "title": "Массаж для пары (90 минут)", "desc": "Полтора часа совместного отдыха, глубокого расслабления и восстановления для двоих.", "price": "7 000 ₽"}];
+    const TG = "https://t.me/+79222053396";
+    const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+
+    function render(filter) {
+      const list = filter === "all" ? ITEMS : ITEMS.filter(i => i.cat === filter);
+      document.getElementById("cards").innerHTML = list.map(i => `
+        <article class="card">
+          <div>
+            <span class="card-tag">${esc(i.tag)}</span>
+            <h3>${esc(i.title)}</h3>
+            <p>${esc(i.desc)}</p>
+          </div>
+          <div class="card-foot">
+            <span class="card-price">${esc(i.price)}</span>
+            <a href="${TG}" target="_blank" rel="noopener" class="btn btn-out btn-sm">Записаться</a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("tabs").addEventListener("click", e => {
+      const b = e.target.closest(".tab");
+      if (!b) return;
+      document.querySelectorAll(".tab").forEach(x => x.classList.toggle("active", x === b));
+      render(b.dataset.f);
+    });
+
+    document.getElementById("nomPills").addEventListener("click", e => {
+      const b = e.target.closest(".nom-btn");
+      if (!b) return;
+      document.querySelectorAll(".nom-btn").forEach(x => x.classList.toggle("active", x === b));
+      document.getElementById("certVal").textContent = b.dataset.n;
+      document.getElementById("certSub").textContent = b.dataset.s;
+    });
+
+    render("all");
+  </script>
+</body>
+</html>
